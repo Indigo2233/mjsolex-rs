@@ -21,9 +21,9 @@ mod spectrum;
 #[cfg(any(target_os = "android", test))]
 mod solar_atlas;
 
-#[cfg(target_os = "android")]
+#[cfg(all(target_os = "android", feature = "android-ui"))]
 mod android;
-#[cfg(target_os = "android")]
+#[cfg(all(target_os = "android", feature = "android-ui"))]
 mod android_document;
 
 pub use contrast::LocalContrast;

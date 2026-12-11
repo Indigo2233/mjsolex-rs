@@ -47,6 +47,13 @@ impl Images {
         &self.metadata
     }
 
+    /// Scale the prepared CLAHE blend. At 100%, retain the original MJSol'Ex rendering.
+    pub fn set_clahe_strength_percent(&mut self, percent: u8) {
+        if let Some(enhancement) = &mut self.enhancement {
+            enhancement.set_strength_percent(percent);
+        }
+    }
+
     pub fn views(&self) -> impl Iterator<Item = View> + '_ {
         let intensity = std::iter::once(Product::Gray).chain(
             PALETTES

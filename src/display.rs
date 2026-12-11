@@ -253,6 +253,7 @@ impl<'a> DisplayImage<'a> {
             png::ColorType::Rgb
         });
         encoder.set_depth(png::BitDepth::Eight);
+        encoder.set_compression(png::Compression::Fast);
         let mut writer = encoder.write_header()?;
         let mut stream = writer.stream_writer()?;
         let mut row = Vec::with_capacity(width * 3);

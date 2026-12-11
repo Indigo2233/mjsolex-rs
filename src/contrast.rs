@@ -8,6 +8,7 @@ pub struct LocalContrast {
     tile: usize,
     tiles: [usize; 2],
     maps: Vec<[u8; 256]>,
+    strength: f32,
 }
 
 impl LocalContrast {
@@ -54,7 +55,12 @@ impl LocalContrast {
             tile,
             tiles: [cols, rows],
             maps,
+            strength: 1.,
         })
+    }
+
+    pub(crate) fn set_strength_percent(&mut self, percent: u8) {
+        self.strength = f32::from(percent.min(100)) / 100.;
     }
 
     pub(crate) fn map(&self, index: usize, value: u16) -> u8 {
@@ -62,7 +68,7 @@ impl LocalContrast {
     }
 
     pub(crate) fn map_level(&self, index: usize, gray: u8) -> u8 {
-        if gray <= 3 {
+        if gray <= 3 || self.strength == 0. {
             return gray;
         }
         let x = index % self.size[0];
@@ -84,7 +90,7 @@ impl LocalContrast {
             dy,
         );
         // A gradual transition leaves the sky black and reduces halos at the limb.
-        let strength = 0.58 * (f32::from(gray - 3) / 32.).min(1.);
+        let strength = 0.58 * self.strength * (f32::from(gray - 3) / 32.).min(1.);
         let enhanced = lerp(f32::from(gray), local, strength).round() as u8;
         enhanced.min(if gray == 255 { 255 } else { 254 })
     }
